@@ -32,15 +32,15 @@ export default function HomeScreen() {
 
   return (
    <View className={`flex-1`}>
-      {/* <FlashList
+      <FlashList
       className='p-2'
       numColumns={2}
       // ItemSeparatorComponent={Seperator}
       data={products}
       renderItem={({item}) => <ProductCard item={item}/>}
       keyExtractor={(item) => item.id}
-      /> */}
-      <SectionListComponents/>
+      />
+      {/* <SectionListComponents/> */}
     </View>
   );
 }
