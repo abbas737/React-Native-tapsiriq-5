@@ -4,10 +4,12 @@ import { Image, Text, TouchableOpacity, View } from 'react-native';
 import { FlashList } from "@shopify/flash-list";
 import ProductCard from '@/components/ProductCard';
 import SectionListComponents from '@/components/SectionListComponents';
+import { useRouter } from 'expo-router';
 
 
 export default function HomeScreen() {
   const [products, setProducts] = useState([])
+  const router = useRouter()
 
   const getProducts = async () => {
     try {
@@ -32,6 +34,11 @@ export default function HomeScreen() {
 
   return (
    <View className={`flex-1`}>
+      <TouchableOpacity className='bg-blue-500 my-2 rounded-lg' onPress={() => router.push('/register')}>
+        <Text className='text-white text-center'>Register</Text>
+      </TouchableOpacity>
+
+
       <FlashList
       className='p-2'
       numColumns={2}
