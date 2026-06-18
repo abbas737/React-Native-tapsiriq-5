@@ -5,6 +5,7 @@ import { FlashList } from "@shopify/flash-list";
 import ProductCard from '@/components/ProductCard';
 import SectionListComponents from '@/components/SectionListComponents';
 import { useRouter } from 'expo-router';
+import { StyledText, StyledView } from '@/components/StyledComponents';
 
 
 export default function HomeScreen() {
@@ -33,9 +34,9 @@ export default function HomeScreen() {
   }, [])
 
   return (
-   <View className={`flex-1`}>
+   <StyledView>
       <TouchableOpacity className='bg-blue-500 my-2 rounded-lg' onPress={() => router.push('/register')}>
-        <Text className='text-white text-center'>Register</Text>
+        <StyledText className='text-white text-center'>Register</StyledText>
       </TouchableOpacity>
 
 
@@ -48,6 +49,6 @@ export default function HomeScreen() {
       keyExtractor={(item) => item.id}
       />
       {/* <SectionListComponents/> */}
-    </View>
+    </StyledView>
   );
 }

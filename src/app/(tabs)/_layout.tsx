@@ -1,12 +1,14 @@
 import {Tabs} from "expo-router"
 import Ionicons from '@expo/vector-icons/Ionicons'
+import { useMMKVBoolean } from 'react-native-mmkv' 
 
 
 const Layout = () => {
+  const [darkmode, setDarkmode] = useMMKVBoolean('darkmode')
   return (
-   <Tabs screenOptions={{tabBarActiveTintColor: 'black'}}>
+   <Tabs screenOptions={{ tabBarInactiveBackgroundColor: '#ccc', tabBarActiveTintColor: darkmode ? "white" : 'black', tabBarStyle: {backgroundColor: darkmode ? 'black' : 'white'}}}>
     <Tabs.Screen name='index' options={{ title: 'Home', headerShown: false, tabBarIcon: ({size, color, focused}) => <Ionicons color={color} size={size} name={ focused ? "home" : "home-outline"}/>}}/>
-    <Tabs.Screen name='profile' options={{ title: 'Profile', tabBarIcon: ({size, color, focused}) => <Ionicons color={color} size={size} name={ focused ? "person" : "person-outline"}/>}}/>
+    <Tabs.Screen name='profile' options={{ headerStyle: {backgroundColor: darkmode ? "black" : "white"}, headerTitleStyle: {color: darkmode ? "white" : "black"}, title: 'Profile', tabBarIcon: ({size, color, focused}) => <Ionicons color={color} size={size} name={ focused ? "person" : "person-outline"}/>}}/>
    </Tabs>
   )
 }

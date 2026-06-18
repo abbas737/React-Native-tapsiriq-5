@@ -1,10 +1,11 @@
 import { useRouter } from 'expo-router'
-import { Text, TouchableOpacity, View, TextInput} from 'react-native'
+import { TouchableOpacity, View, TextInput} from 'react-native'
 import React, {useState} from 'react'
+import { StyledView, StyledText } from '@/components/StyledComponents'
 
 
 const Register = () => {
-   const [step, setStep] = useState(1)
+  const [step, setStep] = useState(1)
   const router = useRouter() 
   const [formData, setFormData] = useState({
     name: '',
@@ -52,49 +53,49 @@ const Register = () => {
   }
 
   return (
-    <View className='flex-1 px-5 pt-12 gap-4'>
+    <StyledView className={`flex-1  px-5 pt-12 gap-4`}>
       {
         step === 1 ? <> 
       <View>    
-           <Text className='mb-1'>Name:</Text>
+           <StyledText className='mb-1'>Name:</StyledText>
           <TextInput onChangeText={(text) => {
             handleInput("name", text)
           }} value={formData.name} placeholder='Enter your name' className='border border-zinc-400 pl-3'/>
-          <Text className='text-red-700'>{errors.name}</Text>
+          <StyledText className='text-red-700'>{errors.name}</StyledText>
       </View>
 
       <View>    
-           <Text className='mb-1'>Surname:</Text>
+           <StyledText className='mb-1'>Surname:</StyledText>
           <TextInput onChangeText={(text) => {
             handleInput("surname", text)
           }} value={formData.surname} placeholder='Enter your surname' className='border border-zinc-400 pl-3'/>
-          <Text className='text-red-700'>{errors.surname}</Text>
+          <StyledText className='text-red-700'>{errors.surname}</StyledText>
       </View>
 
        <View>    
-           <Text className='mb-1'>Phone:</Text>
+           <StyledText className='mb-1'>Phone:</StyledText>
           <TextInput onChangeText={(text) => {
             handleInput("phone", text)
           }} value={formData.phone} inputMode='tel' placeholder='Enter your number' className='border border-zinc-400 pl-3'/>
-          <Text className='text-red-700'>{errors.phone}</Text>
+          <StyledText className='text-red-700'>{errors.phone}</StyledText>
       </View>
       </> :
 
       <>
       <View>
-        <Text className='mb-1'>Email:</Text>
+        <StyledText className='mb-1'>Email:</StyledText>
           <TextInput onChangeText={(text) => {
             handleInput("email", text)
           }} value={formData.email} inputMode='email' placeholder='Enter your email' className='border border-zinc-400 pl-3'/>
-          <Text className='text-red-700'>{errors.email}</Text>
+          <StyledText className='text-red-700'>{errors.email}</StyledText>
       </View>
 
       <View>    
-           <Text className='mb-1'>Password:</Text>
+           <StyledText className='mb-1'>Password:</StyledText>
           <TextInput onChangeText={(text) => {
             handleInput("password", text)
           }} value={formData.password} placeholder='Enter your password' className='border border-zinc-400 pl-3'/>
-          <Text className='text-red-700'>{errors.password}</Text>
+          <StyledText className='text-red-700'>{errors.password}</StyledText>
       </View></>
       }
 
@@ -113,9 +114,9 @@ const Register = () => {
         }
         
       }} className='bg-green-400 py-4 rounded'>
-        <Text className='text-white text-center font-medium text-lg '>{step === 1 ? "Next" : "Submit"}</Text>
+        <StyledText className='text-white text-center font-medium text-lg '>{step === 1 ? "Next" : "Submit"}</StyledText>
       </TouchableOpacity>
-    </View>
+    </StyledView>
   )
 }
 
